@@ -338,7 +338,8 @@ function cartView() {
     upsellHtml +
     `<div class="totals">
       <div><span>Subtotal</span><strong>${brl(subtotal())}</strong></div>
-      <div><span>Entrega</span><span>A definir na finalização</span></div>
+      <div><span>Frete no delivery</span><span>${brl(CONFIG.deliveryFee)}</span></div>
+      <div><span>Pedido mínimo no delivery</span><span>${brl(CONFIG.minimumDeliveryOrder)}</span></div>
     </div>
     <div class="btn-stack">
       <button type="button" class="primary" id="checkout"><span>Continuar pedido</span>${ms('chevron_right', 'sm')}</button>
@@ -494,7 +495,7 @@ function checkout() {
       <div class="totals" id="checkouttotal"></div>
 
       <div class="btn-stack">
-        <button class="primary" type="submit">${ms('send', 'sm')}<span>Enviar pedido pelo WhatsApp</span></button>
+        <button class="primary" id="sendorder" type="submit">${ms('send', 'sm')}<span>Enviar pedido pelo WhatsApp</span></button>
         <button class="secondary" type="button" id="backcart">${ms('arrow_back', 'sm')}<span>Voltar ao carrinho</span></button>
       </div>
     </form>`
@@ -518,6 +519,8 @@ function checkout() {
 
   function refresh() {
     const delivery = getMode() === 'Delivery';
+    const currentSubtotal = subtotal();
+    const belowDeliveryMinimum = delivery && currentSubtotal < CONFIG.minimumDeliveryOrder;
     $('addressfields').classList.toggle('hidden', !delivery);
     $('street').required = delivery;
     $('number').required = delivery;
@@ -525,8 +528,10 @@ function checkout() {
     $('checkouttotal').innerHTML = `
       <div><span>Subtotal</span><strong>${brl(subtotal())}</strong></div>
       <div><span>Taxa de entrega</span><span>${delivery ? (CONFIG.deliveryFee === null ? 'A confirmar' : brl(CONFIG.deliveryFee)) : 'Grátis (retirada)'}</span></div>
+      ${belowDeliveryMinimum ? `<div class="delivery-minimum-note" role="status">Pedido mínimo para delivery: ${brl(CONFIG.minimumDeliveryOrder)}. Adicione mais ${brl(CONFIG.minimumDeliveryOrder - currentSubtotal)} em produtos.</div>` : ''}
       <div class="sum"><span>${delivery && CONFIG.deliveryFee === null ? 'Subtotal do pedido' : 'Total'}</span><strong>${brl(subtotal() + (delivery ? (CONFIG.deliveryFee || 0) : 0))}</strong></div>
     `;
+    $('sendorder').disabled = belowDeliveryMinimum;
   }
 
   $('phone').addEventListener('input', e => {
@@ -597,6 +602,11 @@ function checkout() {
 
   $('orderform').onsubmit = e => {
     e.preventDefault();
+    const delivery = getMode() === 'Delivery';
+    if (delivery && subtotal() < CONFIG.minimumDeliveryOrder) {
+      toast(`Pedido mínimo para delivery: ${brl(CONFIG.minimumDeliveryOrder)}.`);
+      return;
+    }
     if (!$('payment').value) {
       $('payBtn').classList.add('is-invalid');
       $('payError').classList.remove('hidden');
@@ -605,7 +615,6 @@ function checkout() {
       return;
     }
     syncCustomer();
-    const delivery = getMode() === 'Delivery';
     const lines = [
       `*PEDIDO - ${delivery ? 'DELIVERY' : 'RETIRADA'}*`,
       '',

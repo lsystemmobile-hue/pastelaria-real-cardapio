@@ -2,7 +2,8 @@ const CONFIG = {
   storeName: 'Pastelaria Real',
   storeAddress: 'Rua Doutor Soares Hungria, 495 – Centro, Cerquilho/SP',
   whatsapp: '5515996049918',
-  deliveryFee: null, // Ex.: 500 para R$ 5,00; null = "A confirmar"
+  deliveryFee: 450, // Valores em centavos: R$ 4,50
+  minimumDeliveryOrder: 2000, // Pedido mínimo para delivery: R$ 20,00
   upsellDrinkIds: [73, 77, 84] // Coca-Cola lata, Guaraná lata, Água mineral
 };
 
