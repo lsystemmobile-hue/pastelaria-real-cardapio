@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181715">
+  <title>Pastelaria Real | Cardápio digital</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&icon_names=add,arrow_back,attach_money,bakery_dining,cake,call,check,chevron_right,close,content_copy,credit_card,cooking,delete,delivery_dining,edit_location_alt,edit_note,expand_more,home,info,inventory_2,local_bar,local_drink,local_pizza,location_on,map,payments,person,qr_code_2,remove,restaurant,schedule,send,shopping_bag,storefront,tag,takeout_dining,tapas,water_drop&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=egg,inventory_2">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/products.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="sticky-top">
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <img id="logo" class="logo" src="img/logo.png" alt="Logotipo Pastelaria Real">
+          <div class="brand-copy">
+            <h1>Pastelaria Real</h1>
+            <p>Pastéis e salgados fritos na hora.</p>
+            <span class="status" id="openStatus"><span class="dot"></span><span id="openStatusText">Seg–Qui 10:00–20:00 · Sex–Dom 10:00–22:00</span></span>
+          </div>
+          <button class="info" id="info" aria-label="Informações da pastelaria">
+            <span class="ms sm" aria-hidden="true">info</span>
+            <span class="info-text">Informações</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="navouter">
+      <div class="wrap">
+        <nav class="nav" id="nav" aria-label="Categorias"></nav>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Cardápio</div>
+        <h2 id="heading">Pastéis salgados</h2>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="catalog"></div>
+    <footer class="footer">
+      <strong>Pastelaria Real</strong>
+      <p>Rua Doutor Soares Hungria, 495 – Centro, Cerquilho/SP</p>
+      <p>Horário de funcionamento: Seg a Qui 10:00–20:00 · Sex a Dom 10:00–22:00</p>
+    </footer>
+  </main>
+
+  <div class="bottom">
+    <div class="wrap">
+      <button class="cart-button is-empty" id="openCart">
+        <span class="bag">
+          <span class="ms" aria-hidden="true">shopping_bag</span>
+          <span class="badge" id="badge">0</span>
+        </span>
+        <span>
+          <strong>Ver meu pedido</strong>
+          <small id="cartcount">Seu carrinho está vazio</small>
+        </span>
+        <span class="total" id="carttotal">R$ 0,00</span>
+        <span class="ms chev" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="modal">
+    <div class="modalhead">
+      <h2 id="modalTitle"></h2>
+      <button class="close" id="close" aria-label="Fechar">
+        <span class="ms" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="modalbody" id="modalBody"></div>
+  </dialog>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
