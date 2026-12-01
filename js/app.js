@@ -440,9 +440,9 @@ function checkout() {
             </div>
             <div class="input-wrap">
               ${ms('tag')}
-              <input id="number" required maxlength="15"
+              <input id="number" required type="text" inputmode="numeric" pattern="[0-9]*" maxlength="15"
                      placeholder="Nº" aria-label="Número da residência"
-                     value="${esc(customerData.number)}">
+                     value="${esc(String(customerData.number || '').replace(/\D/g, ''))}">
             </div>
           </div>
           <div class="form-row">
@@ -535,6 +535,7 @@ function checkout() {
   });
 
   $('orderform').addEventListener('input', e => {
+    if (e.target.id === 'number') e.target.value = e.target.value.replace(/\D/g, '');
     if (e.target.id !== 'phone') syncCustomer();
   });
 
